@@ -37,7 +37,9 @@ page.on('console', (m) => {
 
 await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: 'load' });
 await page.waitForTimeout(800);
-await page.screenshot({ path: join(REPO, 'play-title.png'), type: 'jpeg', quality: 85 });
+// Play-test captures go beside the repo, not in it: they are not part of
+// the entry.
+await page.screenshot({ path: join(REPO, '..', 'play-title.png'), type: 'jpeg', quality: 85 });
 
 // Start the game, drag a beam, spawn the tower, quake.
 await page.keyboard.press('Space');
@@ -50,7 +52,7 @@ await page.keyboard.press('t');
 await page.waitForTimeout(900);
 await page.keyboard.press('q');
 await page.waitForTimeout(600);
-await page.screenshot({ path: join(REPO, 'play-game.png'), type: 'jpeg', quality: 85 });
+await page.screenshot({ path: join(REPO, '..', 'play-game.png'), type: 'jpeg', quality: 85 });
 
 const state = await page.evaluate(() => {
   const w = window.__tumbleWorld;
