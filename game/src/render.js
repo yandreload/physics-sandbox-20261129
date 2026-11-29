@@ -2,6 +2,8 @@
 // Sky, hills and grass are drawn fresh each frame (no image assets, so the
 // game stays a handful of static files), then every part, the dust, the
 // placement ghost and the slingshot aim. Screens: title, play, paused.
+import { LAUNCH_SPEED, SLINGSHOT_MAX_PULL } from './config.js';
+
 export const SCREEN_TITLE = 'title';
 export const SCREEN_PLAY = 'play';
 export const SCREEN_PAUSED = 'paused';
@@ -265,7 +267,7 @@ export function createRenderer(canvas) {
     if (!aim) return;
     const dx = aim.from.x - aim.to.x;
     const dy = aim.from.y - aim.to.y;
-    const power = Math.min(1, Math.hypot(dx, dy) / 220);
+    const power = Math.min(1, Math.hypot(dx, dy) / SLINGSHOT_MAX_PULL);
     // Elastic bands.
     ctx.strokeStyle = '#7a4a21';
     ctx.lineWidth = 4;
@@ -275,10 +277,10 @@ export function createRenderer(canvas) {
     ctx.moveTo(aim.from.x + 14, aim.from.y + 30);
     ctx.lineTo(aim.to.x, aim.to.y);
     ctx.stroke();
-    // Predicted flight dots.
+    // Predicted flight dots, using the same launch speed as input.js.
     ctx.fillStyle = `rgba(228, 87, 46, ${0.35 + power * 0.6})`;
-    let vx = dx * 3.2;
-    let vy = dy * 3.2;
+    let vx = dx * LAUNCH_SPEED;
+    let vy = dy * LAUNCH_SPEED;
     let x = aim.from.x;
     let y = aim.from.y;
     for (let i = 0; i < 14; i += 1) {
@@ -312,7 +314,7 @@ export function createRenderer(canvas) {
     ctx.restore();
   }
 
-  function drawTitle(width, height, world) {
+  function drawTitle(width, height) {
     ctx.fillStyle = 'rgba(13, 27, 62, 0.55)';
     ctx.fillRect(0, 0, width, height);
     ctx.textAlign = 'center';
@@ -362,7 +364,7 @@ export function createRenderer(canvas) {
     drawGhost(ui.ghost);
     drawAim(ui.aim);
     drawBanner(world, width);
-    if (screen === SCREEN_TITLE) drawTitle(width, height, world);
+    if (screen === SCREEN_TITLE) drawTitle(width, height);
     else if (screen === SCREEN_PAUSED) drawPaused(width, height);
   }
 

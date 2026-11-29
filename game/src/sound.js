@@ -53,6 +53,9 @@ export function createSound() {
     snap() {
       tone(320, 0.08, 'square', 0.06);
     },
+    click() {
+      tone(660, 0.05, 'triangle', 0.05);
+    },
     twang() {
       tone(520, 0.18, 'triangle', 0.12);
     },

@@ -102,3 +102,17 @@ tools/             take-shots.mjs, probe-shots.mjs, play-test.mjs, probe-step.mj
 ## Licence
 
 MIT — see `LICENSE`.
+
+## Verified
+
+- `node serve.ts` + headless Chromium play test: title screen, mouse beam
+  build, Star Tower (T), quake (Q) — no page errors.
+- The four screenshots are real renders of the game's own code
+  (`?shot=build|collapse|launch|result&seed=7`), each 1280×720 JPEG under
+  the 256 KiB gate cap, visually checked frame by frame.
+- `MAKEFUN_OUTPUT_DIR=out node main.ts` writes `dossier.json` (532,649
+  bytes, under the 1.5 MiB cap); `game/` is 10 files, 56,856 bytes, with no
+  external references.
+- The kit's local check passes everything it can check without transcripts
+  (`competition_open`, `snapshot`, `license_osi`, `entrypoint`); the
+  transcript checks run after the parent bundles the sessions.

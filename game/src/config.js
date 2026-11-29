@@ -21,3 +21,9 @@ export const TOOLS = [
 export const BEST_KEY = 'tumble-yard-best';
 export const STAR_BONUS = 500;
 export const BREAK_POINTS = 10;
+
+// The slingshot: how far back a full-power pull is, and how fast a ball
+// leaves per pixel of pull (input.js) and per power fraction (render.js
+// draws the same pull as the aim preview, so the two agree).
+export const SLINGSHOT_MAX_PULL = 220;
+export const LAUNCH_SPEED = 3.2;

@@ -9,14 +9,13 @@ export const ACTION_QUAKE = 4;
 export const ACTION_TOWER = 8;
 export const ACTION_CLEAR = 16;
 
-import { TOOLS } from './config.js';
+import { LAUNCH_SPEED, SLINGSHOT_MAX_PULL, TOOLS } from './config.js';
 
 export function createInput(canvas, world, ui) {
   let actions = 0;
   let dragging = false;
   let start = null;
   let current = null;
-  let launched = false;
 
   function pos(event) {
     const rect = canvas.getBoundingClientRect();
@@ -71,12 +70,11 @@ export function createInput(canvas, world, ui) {
       const dy = start.y - current.y;
       const dist = Math.hypot(dx, dy);
       if (dist > 24) {
-        const power = Math.min(1, dist / 220);
-        world.launchBall(start.x, start.y, dx * 3.2 * (0.5 + power), dy * 3.2 * (0.5 + power));
+        const power = Math.min(1, dist / SLINGSHOT_MAX_PULL);
+        world.launchBall(start.x, start.y, dx * LAUNCH_SPEED * (0.5 + power), dy * LAUNCH_SPEED * (0.5 + power));
         ui.onLaunch?.();
       }
     }
-    launched = true;
   }
 
   canvas.addEventListener('pointerdown', (event) => {
@@ -91,7 +89,6 @@ export function createInput(canvas, world, ui) {
       return;
     }
     dragging = true;
-    launched = false;
     start = p;
     current = p;
     updateGhost();
@@ -145,9 +142,6 @@ export function createInput(canvas, world, ui) {
     },
     get dragging() {
       return dragging;
-    },
-    get placed() {
-      return launched;
     },
   };
 }

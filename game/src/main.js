@@ -255,6 +255,7 @@ function runGame() {
   for (const btn of document.querySelectorAll('[data-tool]')) {
     btn.addEventListener('click', () => {
       sound.unlock();
+      sound.click();
       ui.setTool(btn.dataset.tool);
     });
   }

@@ -33,4 +33,5 @@ const server = createServer((req, res) => {
 const port = Number(process.env.PORT ?? 8080);
 server.listen(port, '127.0.0.1', () => {
   console.log(`Tumble Yard at http://localhost:${port}/`);
+  console.log(`Screenshot scenes: http://localhost:${port}/?shot=build|collapse|launch|result&seed=7`);
 });
